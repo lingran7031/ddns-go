@@ -173,6 +173,11 @@
                     <input class="form-check-input" type="radio" name="Ipv4GetType" id="cmdRadioIpv4" value="cmd" />
                     <label data-i18n="By command" class="form-check-label" for="cmdRadioIpv4">By command</label>
                   </div>
+                  <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" name="Ipv4GetType" id="manualRadioIpv4"
+                      value="manual" />
+                    <label data-i18n="By manual" class="form-check-label" for="manualRadioIpv4">By manual</label>
+                  </div>
                   <input type="url" class="form-control form" name="Ipv4Url" id="Ipv4Url" aria-describedby="Ipv4UrlHelp"
                     data-visible="url" />
                   <select class="form-control" id="Ipv4NetInterface" name="Ipv4NetInterface"
@@ -185,6 +190,10 @@
                   </select>
                   <input type="text" class="form-control form" id="Ipv4Cmd" name="Ipv4Cmd"
                     aria-describedby="Ipv4CmdHelp" data-visible="cmd" />
+                  <!-- 手动指定的 IPv4 地址 -->
+                  <input type="text" class="form-control form" id="Ipv4Address" name="Ipv4Address"
+                    aria-describedby="Ipv4AddressHelp" data-visible="manual" autocomplete="off" spellcheck="false"
+                    placeholder="203.0.113.10" />
                   <small data-i18n-html="Ipv4UrlHelp" id="Ipv4UrlHelp" class="form-text text-muted"
                     data-visible="url"></small>
                   <small {{if len .Ipv4}} data-i18n-html="Ipv4NetInterfaceHelp" {{else}}
@@ -192,6 +201,8 @@
                     class="form-text text-muted" data-visible="netInterface"></small>
                   <small data-i18n-html="Ipv4CmdHelp" id="Ipv4CmdHelp" class="form-text text-muted"
                     data-visible="cmd"></small>
+                  <small data-i18n-html="Ipv4AddressHelp" id="Ipv4AddressHelp" class="form-text text-muted"
+                    data-visible="manual"></small>
                 </div>
               </div>
 
@@ -237,6 +248,11 @@
                     <input class="form-check-input" type="radio" name="Ipv6GetType" id="cmdRadioIpv6" value="cmd" />
                     <label data-i18n="By command" class="form-check-label" for="cmdRadioIpv6">By command</label>
                   </div>
+                  <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" name="Ipv6GetType" id="manualRadioIpv6"
+                      value="manual" />
+                    <label data-i18n="By manual" class="form-check-label" for="manualRadioIpv6">By manual</label>
+                  </div>
                   <input type="url" class="form-control form" id="Ipv6Url" name="Ipv6Url" aria-describedby="Ipv6UrlHelp"
                     data-visible="url" />
                   <select class="form-control" id="Ipv6NetInterface" name="Ipv6NetInterface"
@@ -249,6 +265,10 @@
                   </select>
                   <input type="text" class="form-control form" id="Ipv6Cmd" name="Ipv6Cmd"
                     aria-describedby="Ipv6CmdHelp" data-visible="cmd" />
+                  <!-- 手动指定的 IPv6 地址 -->
+                  <input type="text" class="form-control form" id="Ipv6Address" name="Ipv6Address"
+                    aria-describedby="Ipv6AddressHelp" data-visible="manual" autocomplete="off" spellcheck="false"
+                    placeholder="2001:db8::10" />
                   <small data-i18n-html="Ipv6UrlHelp" id="Ipv6UrlHelp" class="form-text text-muted"
                     data-visible="url"></small>
                   <small {{if len .Ipv6}} data-i18n-html="Ipv6NetInterfaceHelp" {{else}}
@@ -256,6 +276,8 @@
                     class="form-text text-muted" data-visible="netInterface"></small>
                   <small data-i18n-html="Ipv6CmdHelp" id="Ipv6CmdHelp" class="form-text text-muted"
                     data-visible="cmd"></small>
+                  <small data-i18n-html="Ipv6AddressHelp" id="Ipv6AddressHelp" class="form-text text-muted"
+                    data-visible="manual"></small>
                 </div>
               </div>
 
@@ -401,6 +423,7 @@
     DnsSecret: "",
     DnsExtParam: "",
     HttpInterface: "",
+    Ipv4Address: "",
     Ipv4Cmd: "",
     Ipv4Domains: "",
     Ipv4Enable: true,
@@ -410,6 +433,7 @@
       "en": "https://api.ipify.org, https://ddns.oray.com/checkip, https://ip.3322.net, https://4.ipw.cn, https://v4.yinghualuo.cn/bejson",
       "zh-cn": "https://ddns.oray.com/checkip, https://ip.3322.net, https://4.ipw.cn, https://v4.yinghualuo.cn/bejson, https://myip.ipip.net",
     }),
+    Ipv6Address: "",
     Ipv6Cmd: "",
     Ipv6Domains: "",
     Ipv6Enable: true,

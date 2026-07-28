@@ -95,6 +95,7 @@ func checkAndSave(request *http.Request) string {
 		dnsConf.Ipv4.URL = strings.TrimSpace(v.Ipv4Url)
 		dnsConf.Ipv4.NetInterface = v.Ipv4NetInterface
 		dnsConf.Ipv4.Cmd = strings.TrimSpace(v.Ipv4Cmd)
+		dnsConf.Ipv4.Address = strings.TrimSpace(v.Ipv4Address)
 		dnsConf.Ipv4.Domains = util.SplitLines(v.Ipv4Domains)
 
 		dnsConf.Ipv6.Enable = v.Ipv6Enable
@@ -102,9 +103,15 @@ func checkAndSave(request *http.Request) string {
 		dnsConf.Ipv6.URL = strings.TrimSpace(v.Ipv6Url)
 		dnsConf.Ipv6.NetInterface = v.Ipv6NetInterface
 		dnsConf.Ipv6.Cmd = strings.TrimSpace(v.Ipv6Cmd)
+		dnsConf.Ipv6.Address = strings.TrimSpace(v.Ipv6Address)
 		dnsConf.Ipv6.Ipv6Reg = strings.TrimSpace(v.Ipv6Reg)
 		dnsConf.Ipv6.Domains = util.SplitLines(v.Ipv6Domains)
 		dnsConf.HttpInterface = strings.TrimSpace(v.HttpInterface)
+
+		// 保存前校验手动指定地址，避免无效地址进入域名更新流程。
+		if err := dnsConf.ValidateManualAddresses(); err != nil {
+			return util.LogStr("第 %s 个配置: %s", util.Ordinal(k+1, conf.Lang), err.Error())
+		}
 
 		if k < len(conf.DnsConf) {
 			c := &conf.DnsConf[k]

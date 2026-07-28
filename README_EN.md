@@ -18,7 +18,7 @@ Automatically obtain your public IPv4 or IPv6 address and resolve it to the corr
 
 - Support Mac, Windows, Linux system, support ARM, x86, RISC-V architecture
 - Support domain service providers `Aliyun` `Aliyun ESA` `Tencent` `Dnspod` `Cloudflare` `Huawei` `Callback` `Baidu` `Porkbun` `GoDaddy` `Namecheap` `NameSilo` `Dynadot` `DNSLA` `Nowcn` `Eranet` `Gcore` `EdgeOne` `IBM NS1 Connect` `Rainyun`
-- Support interface / netcard / command to get IP
+- Support manually specified IP addresses, or automatically obtain IP addresses through an interface / netcard / command
 - Support running as a service
 - Default interval is 5 minutes
 - Support configuring multiple DNS service providers at the same time

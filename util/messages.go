@@ -58,6 +58,7 @@ func init() {
 	message.SetString(language.English, "密码不安全！尝试使用更复杂的密码", "Password is not secure! Try using a more complex password")
 	message.SetString(language.English, "数据解析失败, 请刷新页面重试", "Data parsing failed, please refresh the page and try again")
 	message.SetString(language.English, "第 %s 个配置未填写域名", "The %s config does not fill in the domain")
+	message.SetString(language.English, "第 %s 个配置: %s", "The %s config: %s")
 
 	// config
 	message.SetString(language.English, "从网卡获得IPv4失败", "Failed to get IPv4 from network card")
@@ -75,6 +76,8 @@ func init() {
 	message.SetString(language.English, "没有匹配到任何一个IPv6地址, 将使用第一个地址", "No IPv6 address matched, will use the first address")
 	message.SetString(language.English, "未能获取IPv4地址, 将不会更新", "Failed to get IPv4 address, will not update")
 	message.SetString(language.English, "未能获取IPv6地址, 将不会更新", "Failed to get IPv6 address, will not update")
+	message.SetString(language.English, "手动指定的%s地址不能为空", "The manually specified %s address cannot be empty")
+	message.SetString(language.English, "手动指定的%s地址不正确: %s", "The manually specified %s address is invalid: %s")
 
 	// domains
 	message.SetString(language.English, "域名: %s 不正确", "The domain %s is incorrect")

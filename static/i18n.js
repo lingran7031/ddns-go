@@ -95,6 +95,10 @@ const I18N_MAP = {
     'en': 'By command',
     'zh-cn': '通过命令获取'
   },
+  'By manual': {
+    'en': 'Manually specified',
+    'zh-cn': '手动指定'
+  },
   'domainsHelp': {
     'en': `
       Enter one domain per line.
@@ -213,6 +217,14 @@ const I18N_MAP = {
       通过命令获取IPv6, 仅使用标准输出(stdout)的第一个匹配的 IPv6 地址。如: ip -6 addr show eth1
       <a target="blank" href="https://github.com/jeessy2/ddns-go/wiki/通过命令获取IP参考">点击参考更多</a>
     `
+  },
+  "Ipv4AddressHelp": {
+    'en': "Specify the IPv4 address used for the A record. The address is validated when saving.",
+    'zh-cn': "手动指定用于 A 记录的 IPv4 地址，保存时会校验地址格式。"
+  },
+  "Ipv6AddressHelp": {
+    'en': "Specify the IPv6 address used for the AAAA record. The address is validated when saving.",
+    'zh-cn': "手动指定用于 AAAA 记录的 IPv6 地址，保存时会校验地址格式。"
   },
   "NetInterfaceEmptyHelp": {
     'en': '<span style="color: red">No available network card found</span>',

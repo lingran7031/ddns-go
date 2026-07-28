@@ -6,6 +6,7 @@ import (
 	"log"
 	"net"
 	"net/http"
+	"net/netip"
 	"os"
 	"os/exec"
 	"regexp"
@@ -33,20 +34,22 @@ type DnsConfig struct {
 	Name string
 	Ipv4 struct {
 		Enable bool
-		// 获取IP类型 url/netInterface
+		// 获取IP类型 url/netInterface/cmd/manual
 		GetType      string
 		URL          string
 		NetInterface string
 		Cmd          string
+		Address      string // 手动指定的IPv4地址
 		Domains      []string
 	}
 	Ipv6 struct {
 		Enable bool
-		// 获取IP类型 url/netInterface
+		// 获取IP类型 url/netInterface/cmd/manual
 		GetType      string
 		URL          string
 		NetInterface string
 		Cmd          string
+		Address      string // 手动指定的IPv6地址
 		Ipv6Reg      string // ipv6匹配正则表达式
 		Domains      []string
 	}
@@ -284,6 +287,49 @@ func findIPv6InText(text string) string {
 	return ""
 }
 
+// normalizeManualAddress 校验手动地址的类型，并返回规范化后的地址。
+func normalizeManualAddress(address string, ipv4 bool) (string, error) {
+	address = strings.TrimSpace(address)
+	addrType := "IPv6"
+	if ipv4 {
+		addrType = "IPv4"
+	}
+	if address == "" {
+		return "", errors.New(util.LogStr("手动指定的%s地址不能为空", addrType))
+	}
+
+	parsed, err := netip.ParseAddr(address)
+	if err != nil || parsed.Zone() != "" {
+		return "", errors.New(util.LogStr("手动指定的%s地址不正确: %s", addrType, address))
+	}
+	if ipv4 && !parsed.Is4() {
+		return "", errors.New(util.LogStr("手动指定的%s地址不正确: %s", addrType, address))
+	}
+	if !ipv4 && (!parsed.Is6() || parsed.Is4In6()) {
+		return "", errors.New(util.LogStr("手动指定的%s地址不正确: %s", addrType, address))
+	}
+	return parsed.String(), nil
+}
+
+// ValidateManualAddresses 校验启用的手动地址，并保存规范化后的值。
+func (conf *DnsConfig) ValidateManualAddresses() error {
+	if conf.Ipv4.Enable && conf.Ipv4.GetType == "manual" {
+		address, err := normalizeManualAddress(conf.Ipv4.Address, true)
+		if err != nil {
+			return err
+		}
+		conf.Ipv4.Address = address
+	}
+	if conf.Ipv6.Enable && conf.Ipv6.GetType == "manual" {
+		address, err := normalizeManualAddress(conf.Ipv6.Address, false)
+		if err != nil {
+			return err
+		}
+		conf.Ipv6.Address = address
+	}
+	return nil
+}
+
 func (conf *DnsConfig) getAddrFromCmd(addrType string) string {
 	var cmd string
 	var comp *regexp.Regexp
@@ -344,6 +390,14 @@ func (conf *DnsConfig) GetIpv4Addr() string {
 	case "cmd":
 		// 从命令行获取 IP
 		return conf.getAddrFromCmd("IPv4")
+	case "manual":
+		// 使用手动指定的 IPv4 地址
+		address, err := normalizeManualAddress(conf.Ipv4.Address, true)
+		if err != nil {
+			util.Log("%s", err.Error())
+			return ""
+		}
+		return address
 	default:
 		log.Println("IPv4's get IP method is unknown")
 		return "" // unknown type
@@ -435,6 +489,14 @@ func (conf *DnsConfig) GetIpv6Addr() (result string) {
 	case "cmd":
 		// 从命令行获取 IP
 		return conf.getAddrFromCmd("IPv6")
+	case "manual":
+		// 使用手动指定的 IPv6 地址
+		address, err := normalizeManualAddress(conf.Ipv6.Address, false)
+		if err != nil {
+			util.Log("%s", err.Error())
+			return ""
+		}
+		return address
 	default:
 		log.Println("IPv6's get IP method is unknown")
 		return "" // unknown type
