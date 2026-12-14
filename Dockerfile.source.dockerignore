@@ -1,0 +1,12 @@
+# 只向构建器发送编译所需源码，排除本地配置、凭据和构建产物
+**
+!go.mod
+!go.sum
+!main.go
+!favicon.ico
+!LICENSE
+!config/**
+!dns/**
+!util/**
+!web/**
+!static/**
